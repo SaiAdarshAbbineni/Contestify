@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <!-- General Meta Tags -->
+    <meta name="description"
+        content="Contestify is a productivity tool for competitive programmers. Enhance your coding experience and efficiency.">
+    <meta name="keywords" content="contestify, productivity, tool, competitive, programming, coding, efficiency">
+    <meta name="author" content="Contestify Team">
+
+    <!-- Open Graph Meta Tags for social media -->
+    <meta property="og:title" content="Contestify | Productivity Tool for Competitive Programmers">
+    <meta property="og:description"
+        content="Contestify is a productivity tool for competitive programmers. Enhance your coding experience and efficiency.">
+    <meta property="og:image" content>
+    <meta property="og:url" content>
+    <meta property="og:type" content="website">
+
+    <!-- Twitter Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Contestify | Productivity Tool for Competitive Programmers">
+    <meta name="twitter:description"
+        content="Contestify is a productivity tool for competitive programmers. Enhance your coding experience and efficiency.">
+    <meta name="twitter:image" content>
+    <meta name="twitter:site" content="@yourtwitterhandle">
+
+    <!-- Firebase Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/10.11.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.11.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.11.0/firebase-database-compat.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script>
+        emailjs.init("76OGRIpT0iq0rtULW"); // Replace with your EmailJS public key
+    </script>
+    <script>
+    const firebaseConfig = {
+        apiKey: "AIzaSyDyY5xK9I_wmyTA9qOxt6aoBOdjHrwhmAo",
+        authDomain: "contestify-a0417.firebaseapp.com",
+        databaseURL: "https://contestify-a0417-default-rtdb.firebaseio.com",
+        projectId: "contestify-a0417",
+        storageBucket: "contestify-a0417.firebasestorage.app",
+        messagingSenderId: "867321459671",
+        appId: "1:867321459671:web:23fd72da1ace7f392f1192",
+        measurementId: "G-3J19DMW4YL"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    </script>
+
+    <!-- Styles -->
+    <style>
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            height: 5.5rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #38bdf8;
+            animation: pulse 2s infinite;
+            /* margin-left: 3rem; */
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            position: relative;
+            padding: 0.5rem 0;
+            font-weight: 500;
+        }
+
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background-color: #38bdf8;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .contests-list {
+            width: 60%;
+        }
+
+        .choose-platform {
+            width: 30%;
+            margin-top: 9rem;
+        }
+
+        .contest-platform-container {
+            padding: 20px;
+            display: flex;
+            gap: 10px;
+            align-items: start;
+        }
+
+        .ChoosePlatForms {
+            font-size: 36px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #1082ec, #0861c5, #a41e83);
+            background-size: 100%;
+            color: transparent;
+            background-clip: text;
+            -webkit-background-clip: text;
+        }
+
+        .welcome-message {
+            text-align: center;
+            font-size: 18px;
+            color: #38bdf8;
+            margin: 80px 0 20px 0; /* Adjusted for fixed navbar */
+            font-weight: bold;
+            /* margin-top: 50px; */
+            margin-top: 140px;
+        }
+        .LogoName{
+            /* margin-top: 200px; */
+            color: #38bdf8;
+            font-size: 1.8rem;
+            font-weight: 700;
+            gap: 0.5rem;
+            
+        }
+        /* .logo1 {
+            display: flex;
+            align-items: center;
+            color: #38bdf8;
+            animation: pulse 2s infinite;
+            gap: 0.5rem;
+            } */
+            
+            .logo1 img {
+                width: 60px;
+                height: auto;
+            }
+            .logo1 {
+            animation: pulse 2s infinite;
+            display: flex;
+            align-items: center;
+            gap: 0.5 rem;
+        }
+        
+
+    </style>
+
+    <link rel="stylesheet" href="style.css">
+    
+
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="/assets/images/contestify/logo.png" type="image/x-icon">
+
+    <title>Contests | Contestify | Productivity Tool for Competitive Programmers</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+</head>
+
+<body>
+    <header class="website-header">
+        <nav>
+            <div class="logo1">
+                <img src="images/Contestify-logo.png" alt="Contestify-logo" class="LogoImg">
+                <span class="LogoName">Contestify</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="contest.html">Contests</a>
+                <a href="notify.html">Notify</a>
+                <a href="#" id="logoutLink">Logout</a>
+            </div>
+            <li id="liveContests"></li>
+        </nav>
+    </header>
+
+    <!-- Welcome Message -->
+    <div class="welcome-message" id="welcomeMessage"></div>
+
+    <main class="font-geist min-h-screen pb-12 mx-auto max-w-[936px]" style="overflow: hidden;">
+        <section>
+            <div class="contest-platform-container">
+                <div class="mainDIV hidden m-2 contests-list">
+                    <div class="lastoption hidden"></div>
+                    <div class="flex items-center justify-center" style="display: none;">
+                        <div
+                            class="Options flex items-center justify-center gap-6 p-2 w-fit text-xs border border-[#464646] rounded-md my-2">
+                            <div class="btnOpt border px-2 py-1 rounded-md border-[#464646] hover:border-[#363636] bg-[#404040] hover:bg-[#464646] hover:text-green-500 cursor-pointer whitespace-nowrap"
+                                id="btnAlarm">
+                                Notify me
+                            </div>
+                            <div class="btnOpt okactive border px-2 py-1 rounded-md border-[#464646] hover:border-[#363636] bg-[#404040] hover:bg-[#464646] hover:text-green-500 cursor-pointer whitespace-nowrap"
+                                id="btnHome">
+                                Home
+                            </div>
+                            <div class="btnOpt border px-2 py-1 rounded-md border-[#464646] hover:border-[#363636] bg-[#404040] hover:bg-[#464646] hover:text-green-500 cursor-pointer whitespace-nowrap"
+                                id="btnSetting">
+                                Platforms
+                            </div>
+                            <div class="btnOpt border px-2 py-1 rounded-md border-[#464646] hover:border-[#363636] bg-[#404040] hover:bg-[#464646] hover:text-green-500 cursor-pointer whitespace-nowrap"
+                                id="btnLeaderboard">
+                                Leaderboard
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="MainCon ">
+                        <!-- <div class="equaldiv hidden" id="Alarm"
+                            style="display: flex; align-items: center; justify-content: center; gap: 10px; padding: 8px; font-size: 25px; font-weight: bold; margin: 8px 0;">
+                            <h4>Upcoming Contests</h4>
+                        </div> -->
+                        <div class="remIsSet"
+                            style="display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding: 8px; font-size: 14px; margin-right: 40px; color: transparent;">
+                        </div>
+
+                        <div class="equaldiv" id="Home">
+                            <div class="optTool"
+                                style="display: flex; color: white; align-items: center; justify-content: center; gap: 10px; padding: 8px; font-size: 12px; margin: 7px 0;">
+                                <div class="btnOpt" id="today"
+                                    style="border: 1px solid #464646; padding: 10px 20px; border-radius: 4px; background: linear-gradient(135deg, #1082ec, #623a9f, #a41e83); cursor: pointer; white-space: nowrap;"
+                                    onmouseover="this.style.borderColor='#363636'; this.style.backgroundColor='#464646'; this.style.color='#38bdf8';"
+                                    onmouseout="this.style.borderColor='#464646'; this.style.backgroundColor='#404040'; this.style.color='white';">
+                                    <i class="fa-solid fa-calendar-day"></i> Today
+                                </div>
+                                <div class="btnOpt okactive" id="upcoming"
+                                    style="border: 1px solid #464646; padding: 10px 15px; border-radius: 4px; background: linear-gradient(135deg, #1082ec, #623a9f, #a41e83); color: white; cursor: pointer; white-space: nowrap;"
+                                    onmouseover="this.style.borderColor='#363636'; this.style.backgroundColor='#464646'; this.style.color='#38bdf8';"
+                                    onmouseout="this.style.borderColor='#464646'; this.style.backgroundColor='#404040'; this.style.color='white';">
+                                    <i class="fa-solid fa-calendar-week"></i> Upcoming
+                                </div>
+                                <div class="fil">
+                                    <select id="filter" name="Filter"
+                                        style="border: 1px solid #464646; height: 40px;padding: 8px 10px; border-radius: 4px; background: linear-gradient(135deg, #1082ec, #623a9f, #a41e83); cursor: pointer; white-space: nowrap; color: white;"
+                                        onmouseover="this.style.borderColor='#363636'; this.style.backgroundColor='#464646'; this.style.color='#38bdf8';"
+                                        onmouseout="this.style.borderColor='#464646'; this.style.backgroundColor='#404040'; this.style.color='white';">
+                                        <option value="dur24" selected>Duration upto 1day</option>
+                                        <option value="dur3">Duration upto 3hrs</option>
+                                        <option value="durg24">All Contests</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+
+
+                        <div class="border px-2 py-1 rounded-md border-[#464646] hover:border-[#363636] bg-[#404040] hover:bg-[#464646] hover:text-green-500 cursor-pointer"
+                            onclick="window.location.reload();">
+                        </div>
+                    </div>
+
+                    <!-- render the contests  -->
+                    <div style="display: flex; align-items: center; justify-content: center;">
+                        <div class="contest_table"
+                            style="min-width: 700px; max-width: 1200px; color: white !important;">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="choose-platform equaldiv " id="Setting">
+                    <h4 class="ChoosePlatForms">Choose Platforms</h4>
+                    <div style="display: grid; gap: 10px; margin-top: 2.2rem;">
+                        <div
+                            style="display: flex; align-items: center; width: 100%; background: linear-gradient(135deg, #1082ec, #623a9f, #a41e83); border-radius: 8px; padding: 8px; color: #ffffff;">
+                            <img src="images/platforms/codeforces.png" alt="codeforces"
+                                style="width: 32px; height: 32px; margin-right: 15px; border-radius: 8px;">
+                            <span style="flex-grow: 1;">Codeforces</span>
+                            <label
+                                style="position: relative; display: inline-block; width: 50px; height: 24px; cursor: pointer;">
+                                <input type="checkbox" name="codeforces.com" id="host1"
+                                    style="position: absolute; opacity: 0; cursor: pointer; height: 0; width: 0;">
+                                <span
+                                    style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-color: #09b6c3; transition: .4s; border-radius: 34px;"></span>
+                                <span
+                                    style="position: absolute; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; transform: translateX(26px);"
+                                    data-checked="true"></span>
+                            </label>
+                        </div>
+
+                        <div
+                            style="display: flex; align-items: center; width: 100%; background: linear-gradient(135deg, #1082ec, #623a9f, #a41e83); border-radius: 8px; padding: 8px; color: #ffffff;">
+                            <img src="images/platforms/codechef.png" alt="codechef"
+                                style="width: 32px; height: 32px; margin-right: 15px; border-radius: 8px;">
+                            <span style="flex-grow: 1;">Codechef</span>
+                            <label
+                                style="position: relative; display: inline-block; width: 50px; height: 24px; cursor: pointer;">
+                                <input type="checkbox" name="codechef.com" id="host2"
+                                    style="position: absolute; opacity: 0; cursor: pointer; height: 0; width: 0;">
+                                <span
+                                    style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-color: #09b6c3; transition: .4s; border-radius: 34px;"></span>
+                                <span
+                                    style="position: absolute; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: rgb(255, 255, 255); transition: .4s; border-radius: 50%; transform: translateX(26px);"
+                                    data-checked="true"></span>
+                            </label>
+                        </div>
+
+                        <div
+                            style="display: flex; align-items: center; width: 100%; background: linear-gradient(135deg, #1082ec, #623a9f, #a41e83); border-radius: 8px; padding: 8px; color: #ffffff;">
+                            <img src="images/platforms/atcoder.png" alt="atcoder"
+                                style="width: 32px; height: 32px; margin-right: 15px; border-radius: 8px;">
+                            <span style="flex-grow: 1;">Atcoder</span>
+                            <label
+                                style="position: relative; display: inline-block; width: 50px; height: 24px; cursor: pointer;">
+                                <input type="checkbox" name="atcoder.jp" id="host3"
+                                    style="position: absolute; opacity: 0; cursor: pointer; height: 0; width: 0;">
+                                <span
+                                    style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-color: #09b6c3; transition: .4s; border-radius: 34px;"></span>
+                                <span
+                                    style="position: absolute; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; transform: translateX(26px);"
+                                    data-checked="true"></span>
+                            </label>
+                        </div>
+
+                        <div
+                            style="display: flex; align-items: center; width: 100%; background: linear-gradient(135deg, #1082ec, #623a9f, #a41e83); border-radius: 8px; padding: 8px; color: #ffffff;">
+                            <img src="images/platforms/leetcode.png" alt="leetcode"
+                                style="width: 32px; height: 32px; margin-right: 15px; border-radius: 8px;">
+                            <span style="flex-grow: 1;">Leetcode</span>
+                            <label
+                                style="position: relative; display: inline-block; width: 50px; height: 24px; cursor: pointer;">
+                                <input type="checkbox" name="leetcode.com" id="host4"
+                                    style="position: absolute; opacity: 0; cursor: pointer; height: 0; width: 0;">
+                                <span
+                                    style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-color: #09b6c3; transition: .4s; border-radius: 34px;"></span>
+                                <span
+                                    style="position: absolute; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; transform: translateX(26px);"
+                                    data-checked="true"></span>
+                            </label>
+                        </div>
+
+                        <div
+                            style="display: flex; align-items: center; width: 100%; background: linear-gradient(135deg, #1082ec, #623a9f, #a41e83); border-radius: 8px; padding: 8px; color: #ffffff;">
+                            <img src="images/platforms/naukriCode360.png" alt="codingNinja" class="rounded-full"
+                                style="width: 32px; height: 32px; margin-right: 15px; border-radius: 8px;">
+                            <span style="flex-grow: 1;">Naukri Code360</span>
+                            <label
+                                style="position: relative; display: inline-block; width: 50px; height: 24px; cursor: pointer;">
+                                <input type="checkbox" name="codingninjas.com/codestudio" id="host5"
+                                    style="position: absolute; opacity: 0; cursor: pointer; height: 0; width: 0;">
+                                <span
+                                    style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-color: #09b6c3; transition: .4s; border-radius: 34px;"></span>
+                                <span
+                                    style="position: absolute; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; transform: translateX(26px);"
+                                    data-checked="true"></span>
+                            </label>
+                        </div>
+
+                        <div
+                            style="display: flex; align-items: center; width: 100%; background: linear-gradient(135deg, #1082ec, #623a9f, #a41e83); border-radius: 8px; padding: 8px; color: #ffffff;">
+                            <img src="images/platforms/HackerEarth.png" alt="hackerearth"
+                                style="width: 32px; height: 32px; margin-right: 15px; border-radius: 8px;">
+                            <span style="flex-grow: 1;">HackerEarth</span>
+                            <label
+                                style="position: relative; display: inline-block; width: 50px; height: 24px; cursor: pointer;">
+                                <input type="checkbox" name="hackerearth.com" id="host6"
+                                    style="position: absolute; opacity: 0; cursor: pointer; height: 0; width: 0;">
+                                <span
+                                    style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-color: #09b6c3; transition: .4s; border-radius: 34px;"></span>
+                                <span
+                                    style="position: absolute; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; transform: translateX(26px);"
+                                    data-checked="true"></span>
+                            </label>
+                        </div>
+
+                        <div
+                            style="display: flex; align-items: center; width: 100%; background: linear-gradient(135deg, #1082ec, #623a9f, #a41e83); border-radius: 8px; padding: 8px; color: #ffffff;">
+                            <img src="images/platforms/GeeksforGeeks.png" alt="gfg"
+                                style="width: 32px; height: 32px; margin-right: 15px; border-radius: 8px;">
+                            <span style="flex-grow: 1;">GeeksforGeeks</span>
+                            <label
+                                style="position: relative; display: inline-block; width: 50px; height: 24px; cursor: pointer;">
+                                <input type="checkbox" name="geeksforgeeks.org" id="host7"
+                                    style="position: absolute; opacity: 0; cursor: pointer; height: 0; width: 0;">
+                                <span
+                                    style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-color: #09b6c3; transition: .4s; border-radius: 34px;"></span>
+                                <span
+                                    style="position: absolute; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; transform: translateX(26px);"
+                                    data-checked="true"></span>
+                            </label>
+                        </div>
+
+                        <div
+                            style="display: flex; align-items: center; width: 100%; background: linear-gradient(135deg, #1082ec, #623a9f, #a41e83); border-radius: 8px; padding: 8px; color: #ffffff;">
+                            <img src="images/platforms/topcoder.png" alt="Topcoder"
+                                style="width: 32px; height: 32px; margin-right: 15px; border-radius: 8px;">
+                            <span style="flex-grow: 1;">Topcoder</span>
+                            <label
+                                style="position: relative; display: inline-block; width: 50px; height: 24px; cursor: pointer;">
+                                <input type="checkbox" name="topcoder.com" id="host8"
+                                    style="position: absolute; opacity: 0; cursor: pointer; height: 0; width: 0;">
+                                <span
+                                    style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-color: #09b6c3; transition: .4s; border-radius: 34px;"></span>
+                                <span
+                                    style="position: absolute; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; transform: translateX(26px);"
+                                    data-checked="true"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <script>
+                        document.querySelectorAll('label').forEach(label => {
+                            label.addEventListener('click', function (e) {
+                                const checkbox = this.querySelector('input[type="checkbox"]');
+                                const thumb = this.querySelector('span:last-child');
+                                const track = this.querySelector('span:first-child');
+
+                                if (checkbox.checked) {
+                                    thumb.style.transform = 'translateX(26px)';
+                                    track.style.backgroundColor = '#28a745'; // Green color when on
+                                } else {
+                                    thumb.style.transform = 'translateX(0px)';
+                                    track.style.backgroundColor = '#6c757d'; // Gray color when off
+                                }
+                            });
+                        });
+                    </script>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-center my-4">
+                <button class="button" onclick="scrollToTop()">
+                    <svg class="svgIcon" viewBox="0 0 384 512">
+                        <path
+                            d="M214.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 141.2V448c0 17.7 14.3 32 32 32s32-14.3 32-32V141.2L329.4 246.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z">
+                        </path>
+                    </svg>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <script>
+
+        const auth = firebase.auth();
+
+        // Display welcome message and enforce login
+        document.addEventListener("DOMContentLoaded", function () {
+            const userName = localStorage.getItem('userName');
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            const welcomeMessage = document.getElementById("welcomeMessage");
+
+            if (isLoggedIn === 'true' && userName) {
+                welcomeMessage.textContent = `Welcome, ${userName}!`;
+            } else {
+                window.location.href = "login-signup.html"; // Redirect to login if not logged in
+            }
+        });
+
+        document.getElementById("logoutLink").addEventListener("click", function (event) {
+            event.preventDefault();
+            auth.signOut().then(() => {
+                localStorage.removeItem('userName');
+                localStorage.removeItem('isLoggedIn');
+                window.location.href = "login-signup.html";
+            }).catch((error) => {
+                console.error("Logout error:", error.message);
+            });
+        });
+    </script>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
